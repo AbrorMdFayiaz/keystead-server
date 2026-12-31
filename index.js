@@ -1,0 +1,24 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import propertiesRoutes from "./src/routes/properties.routes.js";
+import { notFound } from "./src/middleware/notFound.js";
+import { errorHandler } from "./src/middleware/errorHandler.js";
+
+const app = express();
+app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(express.json());
+
+app.get("/", (req, res) => res.send("Keystead API is running"));
+app.use("/api/properties", propertiesRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
+
+const port = process.env.PORT || 5001;
+
+app.listen(port, (error) => {
+  if (error) throw error; // shows the real problem
+  console.log(`Server running on port ${port}`);
+});
+export default app;
