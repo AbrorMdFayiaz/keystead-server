@@ -8,6 +8,7 @@ import usersRoutes from "./src/routes/users.routes.js";
 import favoritesRoutes from "./src/routes/favorites.routes.js";
 import reviewsRoutes from "./src/routes/reviews.routes.js";
 import paymentsRoutes from "./src/routes/payments.routes.js";
+import bookingsRoutes from "./src/routes/bookings.routes.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }));
@@ -24,7 +25,7 @@ app.use("/api/reviews", reviewsRoutes);
 
 app.use("/api/payments", paymentsRoutes);
 
-
+app.use("/api/bookings", bookingsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
