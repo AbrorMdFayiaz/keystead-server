@@ -30,3 +30,9 @@ export async function getProperties(req, res) {
   ]);
   res.json({ items, page, totalPages: Math.max(1, Math.ceil(total / limit)) });
 }
+
+export async function getProperty(req, res) {
+  const item = await properties.findOne({ _id: req.objectId, status: "approved" });
+  if (!item) return res.status(404).json({ message: "Property not found" });
+  res.json(item);
+}
