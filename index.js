@@ -5,6 +5,7 @@ import propertiesRoutes from "./src/routes/properties.routes.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
 import usersRoutes from "./src/routes/users.routes.js";
+import favoritesRoutes from "./src/routes/favorites.routes.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }));
@@ -14,6 +15,9 @@ app.get("/", (req, res) => res.send("Keystead API is running"));
 app.use("/api/properties", propertiesRoutes);
 
 app.use("/api/users", usersRoutes);
+
+app.use("/api/favorites", favoritesRoutes);
+
 app.use(notFound);
 app.use(errorHandler);
 
