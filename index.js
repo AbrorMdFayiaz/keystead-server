@@ -10,6 +10,7 @@ import reviewsRoutes from "./src/routes/reviews.routes.js";
 import paymentsRoutes from "./src/routes/payments.routes.js";
 import bookingsRoutes from "./src/routes/bookings.routes.js";
 import ownerRoutes from "./src/routes/owner.routes.js";
+import adminRoutes from "./src/routes/admin.routes.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }));
@@ -29,6 +30,8 @@ app.use("/api/payments", paymentsRoutes);
 app.use("/api/bookings", bookingsRoutes);
 
 app.use("/api/owner", ownerRoutes);
+
+app.use("/api/admin", adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
