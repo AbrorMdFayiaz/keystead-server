@@ -11,6 +11,7 @@ import paymentsRoutes from "./src/routes/payments.routes.js";
 import bookingsRoutes from "./src/routes/bookings.routes.js";
 import ownerRoutes from "./src/routes/owner.routes.js";
 import adminRoutes from "./src/routes/admin.routes.js";
+import ownerRequestRoutes from "./src/routes/ownerRequests.routes.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }));
@@ -32,6 +33,8 @@ app.use("/api/bookings", bookingsRoutes);
 app.use("/api/owner", ownerRoutes);
 
 app.use("/api/admin", adminRoutes);
+
+app.use("/api/owner-requests", ownerRequestRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

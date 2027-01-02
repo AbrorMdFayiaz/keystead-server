@@ -15,4 +15,6 @@ router.put("/properties/:id", requireObjectId, admin.updateProperty);
 router.delete("/properties/:id", requireObjectId, admin.deleteProperty);
 router.get("/bookings", admin.getBookings);
 router.get("/transactions", admin.getTransactions);
+router.get("/owner-requests", admin.getOwnerRequests);
+router.patch("/owner-requests/:id", requireObjectId, admin.decideOwnerRequest);
 export default router;

@@ -58,3 +58,25 @@ export async function getTransactions(req, res) {
   }));
   res.json(result);
 }
+
+
+export async function getOwnerRequests(req, res) {
+  res.json(await db.collection("ownerRequests").find().sort({ createdAt: -1 }).toArray());
+}
+
+export async function decideOwnerRequest(req, res) {
+  const status = req.body?.status;
+  const reason = String(req.body?.reason || "").trim().slice(0, 500);
+  if (!["approved", "rejected"].includes(status) || (status === "rejected" && !reason))
+    return res.status(400).json({ message: "Status and rejection reason are required" });
+
+  const requests = db.collection("ownerRequests");
+  const request = await requests.findOne({ _id: req.objectId, status: "pending" });
+  if (!request) return res.status(404).json({ message: "Pending request not found" });
+
+  if (status === "approved")
+    await users.updateOne({ _id: new ObjectId(request.userId), role: "tenant" }, { $set: { role: "owner" } });
+
+  await requests.updateOne({ _id: req.objectId }, { $set: { status, reason } });
+  res.json({ message: status });
+}
