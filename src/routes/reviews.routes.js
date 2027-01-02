@@ -8,5 +8,5 @@ import { requireObjectId } from "../middleware/requireObjectId.js";
 const router = Router();
 router.get("/featured", getTopReviews);
 router.get("/property/:id", verifyToken, requireObjectId, getPropertyReviews);
-router.post("/property/:id", verifyToken, loadCurrentUser, requireRole("tenant"), requireObjectId, saveReview);
+router.post("/property/:id", verifyToken, loadCurrentUser, requireRole("tenant", "owner"), requireObjectId, saveReview);
 export default router;

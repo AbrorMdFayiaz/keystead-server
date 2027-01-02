@@ -16,6 +16,8 @@ export async function createCheckout(req, res) {
   const property = await properties.findOne({ _id: req.objectId, status: "approved" });
   if (!property) return res.status(404).json({ message: "Property not found" });
 
+  if (property.ownerId === req.userId) return res.status(403).json({ message: "You cannot book your own property" });
+
   const existing = await bookings.findOne({
     userId: req.userId, propertyId: req.params.id, bookingStatus: { $ne: "Rejected" },
   });

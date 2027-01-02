@@ -9,6 +9,9 @@ export async function getFavorites(req, res) {
 export async function addFavorite(req, res) {
   const property = await db.collection("properties").findOne({ _id: req.objectId, status: "approved" });
   if (!property) return res.status(404).json({ message: "Property not found" });
+
+  if (property.ownerId === req.userId) return res.status(403).json({ message: "You cannot save your own property" });
+  
   // upsert: clicking twice never creates a duplicate
   await favorites.updateOne(
     { userId: req.userId, propertyId: req.params.id },

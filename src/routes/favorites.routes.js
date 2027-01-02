@@ -6,7 +6,7 @@ import { requireRole } from "../middleware/requireRole.js";
 import { requireObjectId } from "../middleware/requireObjectId.js";
 
 const router = Router();
-router.use(verifyToken, loadCurrentUser, requireRole("tenant"));
+router.use(verifyToken, loadCurrentUser, requireRole("tenant", "owner"));
 router.get("/", getFavorites);
 router.post("/:id", requireObjectId, addFavorite);
 router.delete("/:id", requireObjectId, removeFavorite);

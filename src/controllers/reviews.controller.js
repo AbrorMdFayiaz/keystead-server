@@ -24,6 +24,8 @@ export async function saveReview(req, res) {
   const property = await db.collection("properties").findOne({ _id: req.objectId, status: "approved" });
   if (!property) return res.status(404).json({ message: "Property not found" });
 
+  if (property.ownerId === req.userId) return res.status(403).json({ message: "You cannot review your own property" });
+
   // Name and email come from the database, not from the browser
   await reviews.updateOne(
     { userId: req.userId, propertyId: req.params.id },
